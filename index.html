@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Web Unban WA</title>
+<style>
+/* Body & background */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Bintang animasi */
+.star {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.8;
+  animation: twinkle 3s infinite;
+}
+
+@keyframes twinkle {
+  0%,100% {opacity:0.8;}
+  50% {opacity:0.2;}
+}
+
+/* Container utama */
+.container {
+  width: 420px;
+  max-height: 90vh;
+  padding: 25px;
+  border-radius: 20px;
+  backdrop-filter: blur(15px);
+  background: rgba(255,255,255,0.05);
+  box-shadow: 0 0 30px rgba(0,0,0,0.4);
+  color: white;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Judul */
+h1 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 24px;
+}
+
+/* Select & Input */
+select {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+  font-size: 14px;
+}
+
+/* Button glowing */
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 20px;
+  border-radius: 12px;
+  border: none;
+  font-weight: bold;
+  font-size: 15px;
+  cursor: pointer;
+  background: linear-gradient(90deg,#00f260,#0575e6);
+  color: white;
+  transition: 0.3s, box-shadow 0.3s;
+  box-shadow: 0 0 10px #00f260, 0 0 20px #0575e6;
+}
+
+button:active {
+  box-shadow: 0 0 25px #00f260, 0 0 35px #0575e6, 0 0 45px #00f260;
+}
+
+/* Text box scrollable */
+#result {
+  margin-top: 20px;
+  font-size: 13px;
+  line-height: 1.6;
+  white-space: pre-line;
+  max-height: 250px;
+  overflow-y: auto;
+  padding: 10px;
+  border-radius: 10px;
+  background: rgba(0,0,0,0.2);
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  margin-top: 15px;
+  font-size: 12px;
+  opacity: 0.6;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Web Unban WA</h1>
+
+  <label>Pilih Alasan:</label>
+  <select id="reason">
+    <option value="spam">Spam</option>
+    <option value="permanent">Permanent</option>
+  </select>
+
+  <button id="generateBtn" onclick="generateText()">Generate Text</button>
+
+  <div id="result">Tekan tombol generate untuk muncul text.</div>
+
+  <div class="footer">
+    Powered by KalsNotDev • Secure Web 2026
+  </div>
+</div>
+
+<script>
+// Bintang animasi background
+const colors = ["#fff","#ffe","#aff","#faf","#fef"];
+for(let i=0;i<80;i++){
+  let star=document.createElement("div");
+  star.className="star";
+  star.style.top=Math.random()*100+"%";
+  star.style.left=Math.random()*100+"%";
+  let size=Math.random()*3+2;
+  star.style.width=size+"px";
+  star.style.height=size+"px";
+  star.style.background=colors[Math.floor(Math.random()*colors.length)];
+  star.style.animationDuration=(2+Math.random()*3)+"s";
+  document.body.appendChild(star);
+}
+
+// Generate text sesuai dropdown
+function generateText(){
+  const reason=document.getElementById("reason").value;
+  const box=document.getElementById("result");
+
+  if(reason=="spam"){
+    box.innerText=`Formal Appeal Regarding Spam Restriction on My Account
+Dear Support Team,
+I hope this message finds you well. I am writing to formally request a review of the recent restriction placed on my account due to alleged spam activity.
+I understand that maintaining a safe and secure environment for users is a top priority, and I fully respect the platform’s policies and automated detection systems. However, I would like to clarify that I have never intentionally engaged in spam, abusive messaging, or any activity that violates the terms of service.
+It is possible that my account activity was mistakenly flagged by the system. If any of my recent actions were interpreted as spam-like behavior, I sincerely apologize for the inconvenience caused. That was never my intention.
+I primarily use my account for personal communication and legitimate purposes. I value this platform greatly, as it is an important part of my daily communication.
+I kindly request a manual review of my account activity to reassess the restriction. I am fully willing to cooperate and comply with any additional verification process if needed.
+Thank you very much for your time, understanding, and consideration. I truly appreciate the work your team does to maintain platform integrity.
+Sincerely,
+[Your Name]
+[Phone Number]`;
+  }
+
+  if(reason=="permanent"){
+    box.innerText=`Request for Reconsideration of Permanent Account Ban
+Dear Support Team,
+I am writing to respectfully appeal the permanent ban imposed on my account. I was surprised to learn that my account had been permanently restricted, and I would like to request a thorough review of this decision.
+I deeply respect the platform’s rules and community guidelines. At no point did I intentionally violate any terms of service or engage in prohibited behavior. If there was any unusual activity detected from my account, it may have been caused by misunderstanding, technical error, or unintended behavior.
+I sincerely apologize if any activity from my account raised concerns or triggered automated enforcement systems. I assure you that I take full responsibility for understanding and following the platform’s policies moving forward.
+This account is very important to me, as it is used for personal communication and essential daily activities. Losing access has significantly impacted my ability to stay connected.
+I kindly ask for a manual review of my case and a reconsideration of the permanent ban. I am willing to verify my identity or provide any additional information necessary to support this appeal.
+Thank you for your time, patience, and consideration. I sincerely hope for a positive resolution.
+Respectfully,
+[Your Name]
+[Phone Number]`;
+  }
+
+  // Efek bintang nyala
+  document.querySelectorAll(".star").forEach(star=>{
+    star.style.opacity=Math.random();
+    star.style.transform=`scale(${0.5+Math.random()})`;
+  });
+}
+</script>
+
+</body>
+  </html>
